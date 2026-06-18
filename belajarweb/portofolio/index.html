@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark" data-color="purple">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portfolio | Mahasiswa TRPL</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+<div id="cursor-particles"></div>
+
+<!-- Loading Screen -->
+<div id="loader">
+  <div class="loader-content">
+    <div class="loader-logo">F</div>
+    <div class="loader-text" id="loader-text">Initializing Portfolio...</div>
+    <div class="loader-bar-wrap"><div class="loader-bar" id="loader-bar"></div></div>
+    <div class="loader-dots"><span></span><span></span><span></span></div>
+  </div>
+</div>
+
+<!-- Easter Egg -->
+<div id="easter-egg">
+  <div class="ee-content">
+    <div class="ee-emoji">🚀✨🎉</div>
+    <h2>CHEAT CODE ACTIVATED!</h2>
+    <p>You found the secret! You're a true hacker 😎</p>
+    <button onclick="closeEasterEgg()">Close</button>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav id="navbar">
+  <div class="nav-container">
+    <div class="nav-logo"><span class="logo-bracket">&lt;</span>T<span class="logo-bracket">/&gt;</span></div>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="#home" class="nav-link active" data-en="Home" data-id="Beranda">Beranda</a></li>
+      <li><a href="#about" class="nav-link" data-en="About" data-id="Tentang">Tentang</a></li>
+      <li><a href="#skills" class="nav-link" data-en="Skills" data-id="Keahlian">Keahlian</a></li>
+      <li><a href="#projects" class="nav-link" data-en="Projects" data-id="Proyek">Proyek</a></li>
+      <li><a href="#certificates" class="nav-link" data-en="Certificates" data-id="Sertifikat">Sertifikat</a></li>
+      <li><a href="#education" class="nav-link" data-en="Education" data-id="Pendidikan">Pendidikan</a></li>
+      <li><a href="#contact" class="nav-link" data-en="Contact" data-id="Kontak">Kontak</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-icon" id="lang-toggle" title="Toggle Language">🌐 <span id="lang-label">EN</span></button>
+      <button class="btn-icon" id="theme-toggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+      <div class="theme-switcher" id="theme-switcher">
+        <button class="tc tc-blue" data-color="blue" title="Blue"></button>
+        <button class="tc tc-purple" data-color="purple" title="Purple"></button>
+        <button class="tc tc-green" data-color="green" title="Green"></button>
+        <button class="tc tc-red" data-color="red" title="Red"></button>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <canvas id="bg-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-text" data-aos="fade-right" data-aos-duration="1000">
+      <p class="hero-greeting">👋 <span data-en="Hello, I am" data-id="Halo, Saya">Halo, Saya</span></p>
+      <h1 class="hero-name">Fadhil <span class="gradient-text">Haffiz Ansori</span></h1>
+      <div class="hero-typed">
+        <span class="typed-prefix">&gt; </span>
+        <span id="typed-text"></span><span class="typed-cursor">|</span>
+      </div>
+      <p class="hero-desc" data-en="I am a Software Engineering Technology student with a passion for software development, web development, and future technology." data-id="Saya adalah mahasiswa Teknologi Rekayasa Perangkat Lunak yang memiliki minat pada pengembangan perangkat lunak, web development, dan teknologi masa depan.">
+        Saya adalah mahasiswa Teknologi Rekayasa Perangkat Lunak yang memiliki minat pada pengembangan perangkat lunak, web development, dan teknologi masa depan.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary ripple"><i class="fas fa-rocket"></i> <span data-en="View Portfolio" data-id="Lihat Portofolio">Lihat Portofolio</span></a>
+        <a href="#" class="btn btn-outline ripple" download><i class="fas fa-file-pdf"></i> <span data-en="Download CV" data-id="Download CV">Download CV</span></a>
+        <a href="#contact" class="btn btn-ghost ripple"><i class="fas fa-envelope"></i> <span data-en="Contact Me" data-id="Hubungi Saya">Hubungi Saya</span></a>
+      </div>
+      <div class="hero-socials">
+        <a href="#" target="_blank" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" target="_blank" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="#" target="_blank" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+    <div class="hero-visual" data-aos="fade-left" data-aos-duration="1000">
+      <div class="profile-ring">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <div class="profile-img-wrap">
+          <div class="profile-placeholder"><i class="fas fa-user"></i></div>
+        </div>
+        <div class="orbit-dot od-1"><span>⚡</span></div>
+        <div class="orbit-dot od-2"><span>🚀</span></div>
+        <div class="orbit-dot od-3"><span>💻</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <p>Scroll</p>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">// 01. ABOUT</span>
+      <h2 class="section-title" data-en="About <span class='gradient-text'>Me</span>" data-id="Tentang <span class='gradient-text'>Saya</span>">Tentang <span class="gradient-text">Saya</span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-img-wrap" data-aos="fade-right">
+        <div class="about-img-frame">
+          <div class="about-placeholder"><i class="fas fa-user-tie"></i></div>
+          <div class="img-deco deco-tl"></div>
+          <div class="img-deco deco-br"></div>
+        </div>
+        <div class="about-badge">
+          <i class="fas fa-code"></i>
+          <span>Full Stack Dev</span>
+        </div>
+      </div>
+      <div class="about-info" data-aos="fade-left">
+        <h3 data-en="Who am I?" data-id="Siapa Saya?">Siapa Saya?</h3>
+        <p data-en="I am an active student at a Technology University majoring in Software Engineering Technology (TRPL). I have a strong passion for software development, especially in web development and mobile applications. With experience in various programming languages and modern frameworks, I am ready to contribute to innovative technology projects." data-id="Saya adalah mahasiswa aktif di Universitas Teknologi jurusan Teknologi Rekayasa Perangkat Lunak (TRPL). Saya memiliki semangat yang kuat dalam pengembangan perangkat lunak, terutama di bidang web development dan aplikasi mobile. Dengan pengalaman dalam berbagai bahasa pemrograman dan framework modern, saya siap berkontribusi dalam proyek teknologi yang inovatif.">
+          Saya adalah mahasiswa aktif di Universitas Teknologi jurusan Teknologi Rekayasa Perangkat Lunak (TRPL). Saya memiliki semangat yang kuat dalam pengembangan perangkat lunak, terutama di bidang web development dan aplikasi mobile.
+        </p>
+        <div class="about-details">
+          <div class="detail-item"><i class="fas fa-map-marker-alt"></i><span>Indonesia</span></div>
+          <div class="detail-item"><i class="fas fa-graduation-cap"></i><span>Teknologi Rekayasa Perangkat Lunak</span></div>
+          <div class="detail-item"><i class="fas fa-envelope"></i><span>fadhilansori17@gmail.com</span></div>
+          <div class="detail-item"><i class="fas fa-phone"></i><span>+62 857-1738-4361</span></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card" data-aos="zoom-in" data-aos-delay="100">
+            <span class="stat-num" data-target="5">0</span><span class="stat-plus">+</span>
+            <p data-en="Projects" data-id="Proyek">Proyek</p>
+          </div>
+          <div class="stat-card" data-aos="zoom-in" data-aos-delay="200">
+            <span class="stat-num" data-target="10">0</span><span class="stat-plus">+</span>
+            <p data-en="Certificates" data-id="Sertifikat">Sertifikat</p>
+          </div>
+          <div class="stat-card" data-aos="zoom-in" data-aos-delay="300">
+            <span class="stat-num" data-target="6">0</span>
+            <p data-en="Languages" data-id="Bahasa">Bahasa</p>
+          </div>
+          <div class="stat-card" data-aos="zoom-in" data-aos-delay="400">
+            <span class="stat-num" data-target="1000">0</span><span class="stat-plus">+</span>
+            <p data-en="Study Hours" data-id="Jam Belajar">Jam Belajar</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="section section-alt">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">// 02. SKILLS</span>
+      <h2 class="section-title" data-en="My <span class='gradient-text'>Skills</span>" data-id="<span class='gradient-text'>Keahlian</span> Saya">Keahlian <span class="gradient-text">Saya</span></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card" data-aos="flip-left" data-aos-delay="0">
+        <div class="skill-icon"><i class="fab fa-html5" style="color:#E34F26"></i></div>
+        <h4>HTML5</h4>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="95"><span>95%</span></div></div>
+        <p>Markup Language</p>
+      </div>
+      <div class="skill-card" data-aos="flip-left" data-aos-delay="50">
+        <div class="skill-icon"><i class="fab fa-css3-alt" style="color:#1572B6"></i></div>
+        <h4>CSS3</h4>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="90"><span>90%</span></div></div>
+        <p>Styling Language</p>
+      </div>
+      <div class="skill-card" data-aos="flip-left" data-aos-delay="100">
+        <div class="skill-icon"><i class="fab fa-js-square" style="color:#F7DF1E"></i></div>
+        <h4>JavaScript</h4>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="85"><span>85%</span></div></div>
+        <p>Programming Language</p>
+      </div>
+      <div class="skill-card" data-aos="flip-left" data-aos-delay="150">
+        <div class="skill-icon"><i class="fab fa-python" style="color:#3776AB"></i></div>
+        <h4>Python</h4>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="80"><span>80%</span></div></div>
+        <p>Programming Language</p>
+      </div>
+      <div class="skill-card" data-aos="flip-left" data-aos-delay="200">
+        <div class="skill-icon"><i class="fab fa-java" style="color:#ED8B00"></i></div>
+        <h4>Java</h4>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="70"><span>70%</span></div></div>
+        <p>Programming Language</p>
+      </div>
+      <div class="skill-card" data-aos="flip-left" data-aos-delay="250">
+        <div class="skill-icon"><i class="fas fa-database" style="color:#4479A1"></i></div>
+        <h4>MySQL</h4>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="85"><span>85%</span></div></div>
+        <p>Database</p>
+      </div>
+      <div class="skill-card" data-aos="flip-left" data-aos-delay="300">
+        <div class="skill-icon"><i class="fab fa-php" style="color:#777BB4"></i></div>
+        <h4>PHP</h4>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="75"><span>75%</span></div></div>
+        <p>Backend Language</p>
+      </div>
+      <div class="skill-card" data-aos="flip-left" data-aos-delay="350">
+        <div class="skill-icon"><i class="fab fa-git-alt" style="color:#F05032"></i></div>
+        <h4>Git</h4>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="88"><span>88%</span></div></div>
+        <p>Version Control</p>
+      </div>
+      <div class="skill-card" data-aos="flip-left" data-aos-delay="400">
+        <div class="skill-icon"><i class="fab fa-github" style="color:#fff"></i></div>
+        <h4>GitHub</h4>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="90"><span>90%</span></div></div>
+        <p>Repository Platform</p>
+      </div>
+      <div class="skill-card" data-aos="flip-left" data-aos-delay="450">
+        <div class="skill-icon"><i class="fab fa-figma" style="color:#F24E1E"></i></div>
+        <h4>Figma</h4>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="72"><span>72%</span></div></div>
+        <p>UI/UX Design</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="section">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">// 03. PROJECTS</span>
+      <h2 class="section-title" data-en="Featured <span class='gradient-text'>Projects</span>" data-id="Proyek <span class='gradient-text'>Unggulan</span>">Proyek <span class="gradient-text">Unggulan</span></h2>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="project-img">
+          <div class="project-img-placeholder"><i class="fas fa-code"></i></div>
+          <div class="project-overlay">
+            <a href="#" class="btn btn-sm" target="_blank"><i class="fas fa-globe"></i> Live Demo</a>
+            <a href="#" class="btn btn-sm btn-outline" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-badges">
+            <span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">JavaScript</span>
+          </div>
+          <h3>Website E-Commerce</h3>
+          <p data-en="A modern e-commerce website with product catalog, shopping cart, and payment gateway integration." data-id="Website e-commerce modern dengan katalog produk, keranjang belanja, dan integrasi payment gateway.">Website e-commerce modern dengan katalog produk, keranjang belanja, dan integrasi payment gateway.</p>
+          <a href="#" class="project-detail-link"><i class="fas fa-external-link-alt"></i> Detail</a>
+        </div>
+      </div>
+      <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="project-img">
+          <div class="project-img-placeholder"><i class="fas fa-mobile-alt"></i></div>
+          <div class="project-overlay">
+            <a href="#" class="btn btn-sm" target="_blank"><i class="fas fa-globe"></i> Live Demo</a>
+            <a href="#" class="btn btn-sm btn-outline" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-badges">
+            <span class="badge">Python</span><span class="badge">Django</span><span class="badge">MySQL</span>
+          </div>
+          <h3>Sistem Manajemen Sekolah</h3>
+          <p data-en="School management system with student, teacher, and grade management features." data-id="Sistem manajemen sekolah dengan fitur pengelolaan siswa, guru, dan nilai secara terintegrasi.">Sistem manajemen sekolah dengan fitur pengelolaan siswa, guru, dan nilai secara terintegrasi.</p>
+          <a href="#" class="project-detail-link"><i class="fas fa-external-link-alt"></i> Detail</a>
+        </div>
+      </div>
+      <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="project-img">
+          <div class="project-img-placeholder"><i class="fas fa-chart-bar"></i></div>
+          <div class="project-overlay">
+            <a href="#" class="btn btn-sm" target="_blank"><i class="fas fa-globe"></i> Live Demo</a>
+            <a href="#" class="btn btn-sm btn-outline" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-badges">
+            <span class="badge">PHP</span><span class="badge">Laravel</span><span class="badge">Vue.js</span>
+          </div>
+          <h3>Dashboard Analytics</h3>
+          <p data-en="Real-time analytics dashboard with interactive charts and data visualization." data-id="Dashboard analitik real-time dengan grafik interaktif dan visualisasi data yang komprehensif.">Dashboard analitik real-time dengan grafik interaktif dan visualisasi data yang komprehensif.</p>
+          <a href="#" class="project-detail-link"><i class="fas fa-external-link-alt"></i> Detail</a>
+        </div>
+      </div>
+      <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="project-img">
+          <div class="project-img-placeholder"><i class="fas fa-robot"></i></div>
+          <div class="project-overlay">
+            <a href="#" class="btn btn-sm" target="_blank"><i class="fas fa-globe"></i> Live Demo</a>
+            <a href="#" class="btn btn-sm btn-outline" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-badges">
+            <span class="badge">Python</span><span class="badge">TensorFlow</span><span class="badge">AI/ML</span>
+          </div>
+          <h3>AI Chatbot Assistant</h3>
+          <p data-en="AI-powered chatbot for customer service with natural language processing capabilities." data-id="Chatbot berbasis AI untuk layanan pelanggan dengan kemampuan pemrosesan bahasa alami.">Chatbot berbasis AI untuk layanan pelanggan dengan kemampuan pemrosesan bahasa alami.</p>
+          <a href="#" class="project-detail-link"><i class="fas fa-external-link-alt"></i> Detail</a>
+        </div>
+      </div>
+      <div class="project-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="project-img">
+          <div class="project-img-placeholder"><i class="fas fa-shopping-cart"></i></div>
+          <div class="project-overlay">
+            <a href="#" class="btn btn-sm" target="_blank"><i class="fas fa-globe"></i> Live Demo</a>
+            <a href="#" class="btn btn-sm btn-outline" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-badges">
+            <span class="badge">JavaScript</span><span class="badge">Node.js</span><span class="badge">MongoDB</span>
+          </div>
+          <h3>Aplikasi Point of Sale</h3>
+          <p data-en="POS application for small businesses with inventory, transaction, and reporting features." data-id="Aplikasi POS untuk usaha kecil dengan fitur inventaris, transaksi, dan laporan keuangan.">Aplikasi POS untuk usaha kecil dengan fitur inventaris, transaksi, dan laporan keuangan.</p>
+          <a href="#" class="project-detail-link"><i class="fas fa-external-link-alt"></i> Detail</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Certificates Section -->
+<section id="certificates" class="section section-alt">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">// 04. CERTIFICATES</span>
+      <h2 class="section-title" data-en="My <span class='gradient-text'>Certificates</span>" data-id="<span class='gradient-text'>Sertifikat</span> Saya">Sertifikat <span class="gradient-text">Saya</span></h2>
+    </div>
+    <div class="cert-filters" data-aos="fade-up">
+      <button class="cert-filter active" data-filter="all">All</button>
+      <button class="cert-filter" data-filter="web">Web Dev</button>
+      <button class="cert-filter" data-filter="data">Data Science</button>
+      <button class="cert-filter" data-filter="design">Design</button>
+      <button class="cert-filter" data-filter="cloud">Cloud</button>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card" data-category="web" data-aos="zoom-in" data-aos-delay="0">
+        <div class="cert-img"><div class="cert-placeholder"><i class="fas fa-certificate"></i></div><div class="cert-zoom"><i class="fas fa-search-plus"></i></div></div>
+        <div class="cert-info"><h4>Web Development Bootcamp</h4><p>Udemy • 2024</p></div>
+      </div>
+      <div class="cert-card" data-category="data" data-aos="zoom-in" data-aos-delay="50">
+        <div class="cert-img"><div class="cert-placeholder"><i class="fas fa-certificate"></i></div><div class="cert-zoom"><i class="fas fa-search-plus"></i></div></div>
+        <div class="cert-info"><h4>Python for Data Science</h4><p>Coursera • 2024</p></div>
+      </div>
+      <div class="cert-card" data-category="design" data-aos="zoom-in" data-aos-delay="100">
+        <div class="cert-img"><div class="cert-placeholder"><i class="fas fa-certificate"></i></div><div class="cert-zoom"><i class="fas fa-search-plus"></i></div></div>
+        <div class="cert-info"><h4>UI/UX Design Fundamentals</h4><p>Google • 2024</p></div>
+      </div>
+      <div class="cert-card" data-category="cloud" data-aos="zoom-in" data-aos-delay="150">
+        <div class="cert-img"><div class="cert-placeholder"><i class="fas fa-certificate"></i></div><div class="cert-zoom"><i class="fas fa-search-plus"></i></div></div>
+        <div class="cert-info"><h4>AWS Cloud Practitioner</h4><p>Amazon • 2024</p></div>
+      </div>
+      <div class="cert-card" data-category="web" data-aos="zoom-in" data-aos-delay="200">
+        <div class="cert-img"><div class="cert-placeholder"><i class="fas fa-certificate"></i></div><div class="cert-zoom"><i class="fas fa-search-plus"></i></div></div>
+        <div class="cert-info"><h4>React.js Advanced</h4><p>freeCodeCamp • 2023</p></div>
+      </div>
+      <div class="cert-card" data-category="data" data-aos="zoom-in" data-aos-delay="250">
+        <div class="cert-img"><div class="cert-placeholder"><i class="fas fa-certificate"></i></div><div class="cert-zoom"><i class="fas fa-search-plus"></i></div></div>
+        <div class="cert-info"><h4>Machine Learning Specialization</h4><p>DeepLearning.AI • 2023</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+  <div class="lightbox-content">
+    <div class="lightbox-placeholder"><i class="fas fa-certificate"></i></div>
+    <p id="lightbox-title">Certificate Title</p>
+  </div>
+</div>
+
+<!-- Education Section -->
+<section id="education" class="section">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">// 05. EDUCATION</span>
+      <h2 class="section-title" data-en="<span class='gradient-text'>Education</span> Journey" data-id="Perjalanan <span class='gradient-text'>Pendidikan</span>">Perjalanan <span class="gradient-text">Pendidikan</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item tl-left" data-aos="fade-right">
+        <div class="tl-content glass">
+          <div class="tl-icon"><i class="fas fa-school"></i></div>
+          <span class="tl-year">2006 – 2012</span>
+          <h4>Sekolah Dasar (SD)</h4>
+          <p>SDN Contoh 01</p>
+          <p class="tl-desc">Lulus dengan nilai memuaskan dan aktif dalam berbagai kegiatan ekstrakurikuler.</p>
+        </div>
+        <div class="tl-dot"></div>
+      </div>
+      <div class="tl-item tl-right" data-aos="fade-left">
+        <div class="tl-content glass">
+          <div class="tl-icon"><i class="fas fa-school"></i></div>
+          <span class="tl-year">2012 – 2015</span>
+          <h4>Sekolah Menengah Pertama (SMP)</h4>
+          <p>SMPN Contoh 01</p>
+          <p class="tl-desc">Mulai mengenal dunia teknologi komputer dan pemrograman dasar.</p>
+        </div>
+        <div class="tl-dot"></div>
+      </div>
+      <div class="tl-item tl-left" data-aos="fade-right">
+        <div class="tl-content glass">
+          <div class="tl-icon"><i class="fas fa-laptop-code"></i></div>
+          <span class="tl-year">2015 – 2018</span>
+          <h4>SMK Teknologi Informasi</h4>
+          <p>SMK Contoh Teknologi</p>
+          <p class="tl-desc">Jurusan Rekayasa Perangkat Lunak. Memperdalam HTML, CSS, PHP, dan Java.</p>
+        </div>
+        <div class="tl-dot"></div>
+      </div>
+      <div class="tl-item tl-right" data-aos="fade-left">
+        <div class="tl-content glass active-tl">
+          <div class="tl-icon"><i class="fas fa-university"></i></div>
+          <span class="tl-year">2022 – Sekarang</span>
+          <h4>Teknologi Rekayasa Perangkat Lunak</h4>
+          <p>Universitas Teknologi Indonesia</p>
+          <p class="tl-desc">Mendalami software engineering, web development, mobile development, dan AI.</p>
+          <span class="tl-badge">🎓 Aktif</span>
+        </div>
+        <div class="tl-dot tl-dot-active"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience Section -->
+<section id="experience" class="section section-alt">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">// 06. EXPERIENCE</span>
+      <h2 class="section-title" data-en="My <span class='gradient-text'>Experience</span>" data-id="<span class='gradient-text'>Pengalaman</span> Saya">Pengalaman <span class="gradient-text">Saya</span></h2>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="exp-icon"><i class="fas fa-users"></i></div>
+        <div class="exp-info">
+          <span class="exp-type">Organisasi</span>
+          <h4>Ketua Divisi IT — Himpunan Mahasiswa TRPL</h4>
+          <p class="exp-period"><i class="fas fa-calendar"></i> 2023 – 2024</p>
+          <p>Memimpin divisi IT, mengembangkan website himpunan, dan mengelola sistem informasi organisasi.</p>
+        </div>
+      </div>
+      <div class="exp-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="exp-icon"><i class="fas fa-calendar-check"></i></div>
+        <div class="exp-info">
+          <span class="exp-type">Kepanitiaan</span>
+          <h4>Koordinator IT — Tech Festival 2023</h4>
+          <p class="exp-period"><i class="fas fa-calendar"></i> Agustus 2023</p>
+          <p>Koordinator teknis untuk festival teknologi kampus dengan 500+ peserta.</p>
+        </div>
+      </div>
+      <div class="exp-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="exp-icon"><i class="fas fa-briefcase"></i></div>
+        <div class="exp-info">
+          <span class="exp-type">Magang</span>
+          <h4>Web Developer Intern — PT. Teknologi Maju</h4>
+          <p class="exp-period"><i class="fas fa-calendar"></i> Jan – Jun 2024</p>
+          <p>Mengembangkan fitur front-end menggunakan React.js dan berkolaborasi dengan tim developer senior.</p>
+        </div>
+      </div>
+      <div class="exp-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="exp-icon"><i class="fas fa-trophy"></i></div>
+        <div class="exp-info">
+          <span class="exp-type">Kompetisi</span>
+          <h4>Juara 2 — Hackathon Nasional 2024</h4>
+          <p class="exp-period"><i class="fas fa-calendar"></i> Oktober 2024</p>
+          <p>Membangun solusi fintech inovatif dalam 48 jam bersama tim, meraih juara 2 dari 200+ tim.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Social Media -->
+<section class="section social-section">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">// 07. CONNECT</span>
+      <h2 class="section-title" data-en="Let's <span class='gradient-text'>Connect</span>" data-id="Mari <span class='gradient-text'>Terhubung</span>">Mari <span class="gradient-text">Terhubung</span></h2>
+    </div>
+    <div class="social-grid" data-aos="fade-up">
+      <a href="#" target="_blank" class="social-card ripple" data-tooltip="GitHub">
+        <i class="fab fa-github"></i><span>GitHub</span>
+      </a>
+      <a href="#" target="_blank" class="social-card ripple" data-tooltip="LinkedIn">
+        <i class="fab fa-linkedin"></i><span>LinkedIn</span>
+      </a>
+      <a href="#" target="_blank" class="social-card ripple" data-tooltip="Instagram">
+        <i class="fab fa-instagram"></i><span>Instagram</span>
+      </a>
+      <a href="#" target="_blank" class="social-card ripple" data-tooltip="Facebook">
+        <i class="fab fa-facebook"></i><span>Facebook</span>
+      </a>
+      <a href="#" target="_blank" class="social-card ripple" data-tooltip="TikTok">
+        <i class="fab fa-tiktok"></i><span>TikTok</span>
+      </a>
+      <a href="https://wa.me/62812345678" target="_blank" class="social-card ripple" data-tooltip="WhatsApp">
+        <i class="fab fa-whatsapp"></i><span>WhatsApp</span>
+      </a>
+      <a href="#" target="_blank" class="social-card ripple" data-tooltip="Telegram">
+        <i class="fab fa-telegram"></i><span>Telegram</span>
+      </a>
+      <a href="mailto:email@example.com" class="social-card ripple" data-tooltip="Email">
+        <i class="fas fa-envelope"></i><span>Email</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="section section-alt">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">// 08. CONTACT</span>
+      <h2 class="section-title" data-en="Get In <span class='gradient-text'>Touch</span>" data-id="Hubungi <span class='gradient-text'>Saya</span>">Hubungi <span class="gradient-text">Saya</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info" data-aos="fade-right">
+        <h3 data-en="Let's Work Together" data-id="Mari Bekerjasama">Mari Bekerjasama</h3>
+        <p data-en="Have a project or opportunity? I'm open for collaboration, internship, and full-time roles." data-id="Punya proyek atau peluang? Saya terbuka untuk kolaborasi, magang, dan pekerjaan penuh waktu.">Punya proyek atau peluang? Saya terbuka untuk kolaborasi, magang, dan pekerjaan penuh waktu.</p>
+        <div class="contact-items">
+          <div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:email@example.com">email@example.com</a></div>
+          <div class="contact-item"><i class="fas fa-phone"></i><span>+62 8XX-XXXX-XXXX</span></div>
+          <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Indonesia</span></div>
+        </div>
+        <div class="clock-widget">
+          <div class="clock-time" id="clock">00:00:00</div>
+          <div class="clock-date" id="clock-date">Wednesday, 17 June 2026</div>
+        </div>
+      </div>
+      <div class="contact-form-wrap" data-aos="fade-left">
+        <div id="form-success" class="form-success hidden">
+          <i class="fas fa-check-circle"></i>
+          <h4 data-en="Message Sent!" data-id="Pesan Terkirim!">Pesan Terkirim!</h4>
+          <p data-en="I'll get back to you soon." data-id="Saya akan segera menghubungi Anda.">Saya akan segera menghubungi Anda.</p>
+        </div>
+        <form id="contact-form" class="contact-form">
+          <div class="form-group">
+            <label data-en="Full Name" data-id="Nama Lengkap">Nama Lengkap</label>
+            <input type="text" id="f-name" placeholder="John Doe" required/>
+            <span class="form-err" id="err-name"></span>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="f-email" placeholder="john@example.com" required/>
+            <span class="form-err" id="err-email"></span>
+          </div>
+          <div class="form-group">
+            <label data-en="Message" data-id="Pesan">Pesan</label>
+            <textarea id="f-msg" placeholder="Tulis pesan Anda..." rows="5" required></textarea>
+            <span class="form-err" id="err-msg"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full ripple">
+            <i class="fas fa-paper-plane"></i> <span data-en="Send Message" data-id="Kirim Pesan">Kirim Pesan</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer id="footer">
+  <div class="footer-wave">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="var(--bg-primary)"/></svg>
+  </div>
+  <div class="footer-content">
+    <div class="footer-logo"><span class="logo-bracket">&lt;</span>TRPL<span class="logo-bracket">/&gt;</span></div>
+    <p>Designed and Developed by <span class="gradient-text">Nama Anda</span></p>
+    <p class="footer-copy">© 2026 All Rights Reserved.</p>
+    <div class="footer-socials">
+      <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="mailto:email@example.com"><i class="fas fa-envelope"></i></a>
+    </div>
+    <div class="visitor-counter">
+      <i class="fas fa-eye"></i> <span id="visitor-count">0</span> <span data-en="visitors" data-id="pengunjung">pengunjung</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Buttons -->
+<a href="https://wa.me/62812345678" target="_blank" class="fab-btn fab-wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<a href="#" target="_blank" class="fab-btn fab-tg" title="Telegram"><i class="fab fa-telegram"></i></a>
+<button id="back-top" class="fab-btn fab-top" title="Back to Top"><i class="fas fa-arrow-up"></i></button>
+
+<!-- Music Player -->
+<div id="music-player">
+  <button id="music-toggle" title="Toggle Music"><i class="fas fa-music"></i></button>
+  <span id="music-label">Background Music</span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
